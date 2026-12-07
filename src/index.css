@@ -1,0 +1,19 @@
+:root {
+    --background-color: #EFE7DD;
+    --navbar-color: #F6F3EF;
+    --card-color: #FFFFFF;
+    --primary-text-color: #2E2A47;
+    --primary-button-color: #9B8C82;
+    --status-open: #C5D6E2;
+    --status-busy: #FFEAC0;
+    --status-done: #A0D08B;
+    --error-color: #B5000F;
+}
+
+body {
+    margin: 0;
+    background-color: #EFE7DD;
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    font-size: 18px;
+    color: var(--primary-text-color);
+}
