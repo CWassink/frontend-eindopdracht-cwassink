@@ -1,0 +1,51 @@
+.button-primary,
+.button-secondary,
+.button-success {
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--primary-text-color);
+    padding: 12px 14px;
+
+}
+
+.button-primary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--primary-button-color);
+    border: none;
+    border-radius: 6px;
+    color: var(--background-color);
+}
+
+.button-secondary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: transparent;
+    border: 2px solid var(--primary-button-color);
+    border-radius: 6px;
+
+}
+
+.button-success {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--status-done);
+    border: none;
+    border-radius: 6px;
+
+}
+
+.button-success:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--status-done);
+    border: none;
+    border-radius: 6px;
+}
