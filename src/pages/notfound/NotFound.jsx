@@ -1,11 +1,12 @@
 import './NotFound.css'
+import { Link } from "react-router-dom";
 
 function NotFound(){
 
     return (
         <>
         <h1>Oops...</h1>
-        <p>pagina niet gevonden.</p>
+        <p>Pagina niet gevonden. Breng me naar de <Link to= "/"> Home page </Link> </p>
         </>
     )
 }

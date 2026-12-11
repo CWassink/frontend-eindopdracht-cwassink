@@ -10,6 +10,7 @@
     font-weight: bold;
     font-size: 30px;
     opacity: 0.8;
+
 }
 .navbar-links {
     list-style: none;
@@ -17,4 +18,9 @@
     padding: 0;
     display: flex;
     gap: 50px;
+}
+
+.navbar a{
+    color: inherit;
+    text-decoration: none;
 }
