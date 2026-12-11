@@ -1,10 +1,10 @@
 import './Button.css'
 
-function Button({label, variant, disabled, onClick}) {
+function Button({label, variant, disabled, handleClick}) {
 
 
     return(
-        <button className={`button-${variant}`} disabled={disabled} onClick={onClick}>
+        <button className={`button-${variant}`} disabled={disabled} onClick={handleClick}>
             {label}
         </button>
 

@@ -3,14 +3,19 @@ import './HomePage.css'
 
 
 function HomePage() {
+    // function handleLogin() {
+    //     console.log('clicked');
+    // }
 
     return (
         <>
-            {/*<Button label="Inloggen" variant="primary"  />*/}
-            {/*<Button label="Registreren" variant="secondary" />*/}
-            {/*<Button label="Taak klaar!" variant="success" />*/}
-            {/*<Button label="Taak klaar!" variant="success" disabled={true} />*/}
+
+            {/*<Button label="Inloggen" variant="primary" handleClick={handleLogin}/>*/}
+            {/*<Button label="Registreren" variant="secondary" handleClick={handleLogin}/>*/}
+            {/*<Button label="Taak klaar!" variant="success" handleClick={handleLogin}/>*/}
+
         </>
     )
+
 }
 export default HomePage
