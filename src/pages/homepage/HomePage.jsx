@@ -4,6 +4,7 @@ import InputField from "../../components/inputfield/InputField.jsx";
 import StatusBadge from "../../components/statusbadge/StatusBadge.jsx";
 import FormMessage from "../../components/formmessage/FormMessage.jsx";
 import SubtaskItem from "../../components/subtaskitem/SubtaskItem.jsx";
+import SelectField from "../../components/selectfield/SelectField.jsx";
 
 function HomePage() {
     function handleLogin() {
@@ -41,6 +42,18 @@ function HomePage() {
 
             <SubtaskItem id="sub1" title="Kussen recht leggen" completed={false} handleToggle={() => console.log("geklikt")} />
             <SubtaskItem id="sub2" title="Dekbed verspreiden" completed={true} handleToggle={() => console.log("geklikt")} />
+
+            <SelectField
+                id="dagdeel"
+                label="Dagdeel *"
+                options={[
+                    { value: "OCHTEND", label: "Ochtend" },
+                    { value: "MIDDAG", label: "Middag" },
+                    { value: "AVOND", label: "Avond" }
+                ]}
+                placeholder="Kies je dagdeel"
+            />
+
         </>
     )
 
