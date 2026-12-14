@@ -1,0 +1,12 @@
+.form-message-success,
+.form-message-error {
+    margin: 0;
+    font-family: inherit;
+    font-size: inherit;
+}
+.form-message-success {
+    color: var(--success-color);
+}
+.form-message-error {
+    color: var(--error-color);
+}
