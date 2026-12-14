@@ -1,0 +1,22 @@
+.status-badge-open,
+.status-badge-busy,
+.status-badge-done {
+    width : 32px;
+    height : 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 6px;
+    color: var(--primary-text-color);
+    font-family: inherit;
+}
+.status-badge-done {
+    background-color: var(--status-done);
+}
+.status-badge-busy {
+    font-size: 14px;
+    background-color: var(--status-busy);
+}
+.status-badge-open {
+    background-color: var(--status-open);
+}
