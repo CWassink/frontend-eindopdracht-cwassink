@@ -8,6 +8,7 @@
     --status-busy: #FFEAC0;
     --status-done: #A0D08B;
     --error-color: #B5000F;
+    --success-color: #006400FF;
 }
 
 body {
