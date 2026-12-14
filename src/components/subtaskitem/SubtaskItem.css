@@ -1,0 +1,21 @@
+.subtask-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.subtask-item input {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid var(--primary-text-color);
+    cursor: pointer;
+    display: grid;
+    place-content: center;
+}
+.subtask-item input:checked {
+    background-color: var(--status-done);
+}
+.subtask-item input:checked::before {
+    content: "✓";
+}
