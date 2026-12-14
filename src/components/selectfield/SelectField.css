@@ -1,0 +1,23 @@
+.select-field{
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.select-field select{
+    font-family: inherit;
+    color: var(--primary-text-color);
+    font-size: 18px;
+    background-color: transparent;
+    border-radius: 6px;
+    padding: 10px;
+    border: 1.5px solid var(--primary-button-color);
+}
+
+.select-field select:focus{
+    outline: 1.7px solid var(--primary-button-color);
+}
+.select-field option {
+    background-color: var(--background-color);
+    color: var(--primary-text-color);
+}
