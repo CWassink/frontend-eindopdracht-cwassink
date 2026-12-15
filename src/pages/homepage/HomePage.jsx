@@ -7,7 +7,7 @@ import SubtaskItem from "../../components/subtaskitem/SubtaskItem.jsx";
 import SelectField from "../../components/selectfield/SelectField.jsx";
 import TaskCard from "../../components/taskcard/TaskCard.jsx";
 import DaypartSection from "../../components/daypartsection/DaypartSection.jsx";
-
+import ClientCard from "../../components/clientcard/ClientCard.jsx";
 import {DAY_PARTS} from "../../constants/dayParts.js";
 
 function HomePage() {
@@ -17,6 +17,16 @@ function HomePage() {
 
     return (
         <>
+            <ClientCard
+                name="Kevin"
+                tasks={[
+                    { id: 1, title: "Bed opmaken", status: "done", percentage: 100, dayPart: "OCHTEND" },
+                    { id: 2, title: "Tandenpoetsen", status: "busy", percentage: 50, dayPart: "OCHTEND" },
+                    { id: 3, title: "Zwemles", status: "open", percentage: 0, dayPart: "MIDDAG" },
+                    { id: 5, title: "kapper voor een kort koppie haar", status: "open", percentage: 0, dayPart: "MIDDAG" },
+                    { id: 4, title: "Tandenpoetsen", status: "open", percentage: 0, dayPart: "AVOND" }
+                ]}
+            />
 
             <DaypartSection title="Ochtend">
                 <TaskCard

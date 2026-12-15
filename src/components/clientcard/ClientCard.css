@@ -1,0 +1,85 @@
+.client-card {
+    background-color: var(--card-color);
+    border-radius: 6px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.client-card-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+}
+.client-card-header h2{
+    margin: 0;
+}
+.pulldown {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: inherit;
+}
+.client-card-details {
+    border-top: var(--background-color) solid 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 30px;
+}
+.client-card-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 0px;
+    display: flex;
+    flex-direction: column;
+}
+.client-card-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 5px;
+    border-bottom: 2px solid var(--background-color);
+}
+.client-card-list span{
+    flex-shrink: 0;
+}
+.client-card-dayparts {
+    display: flex;
+    gap: 0px;
+    border-bottom: 2px solid var(--background-color);
+}
+.client-card-dayparts  div {
+    flex: 1;
+    border-right: 2px solid var(--background-color);
+}
+.client-card-dayparts h3 {
+    text-align: center;
+    padding: 5px;
+    margin: 0;
+    border-bottom: 2px solid var(--background-color);
+}
+.client-card-legend {
+    padding-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+}
+.client-card-legend span{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.client-card-buttons{
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+}
+.client-card-dayparts > div:last-child {
+    border-right: none;
+}
+.client-card-list li:last-child {
+    border-bottom: none;
+}
