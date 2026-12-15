@@ -1,0 +1,33 @@
+.task-card {
+    display: flex;
+    gap: 10px;
+    background-color: var(--card-color);
+    border-radius: 6px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    align-items: center;
+    justify-content: center;
+}
+
+.task-card img {
+    width: 120px;
+    max-width: 30%;
+    height: auto;
+}
+
+.task-card-content {
+    flex-direction: column;
+    display: flex;
+    gap: 16px;
+}
+.task-card-list{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.task-card-content h3 {
+    margin: 0;
+}
