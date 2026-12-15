@@ -6,7 +6,7 @@ function DaypartSection({title, children}) {
     return (
         <section className="daypart-section">
            <h2>{title}</h2>
-            {children}
+            <div className="daypart-section-tasks">{children}</div>
         </section>
     )
 }

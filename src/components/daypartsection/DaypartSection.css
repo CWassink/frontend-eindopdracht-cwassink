@@ -1,0 +1,26 @@
+.daypart-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background-color: var(--card-color);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.daypart-section h2{
+    text-align: center;
+    margin: 0;
+}
+.daypart-section-tasks{
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.daypart-section .task-card {
+    box-shadow: none;
+    align-items: stretch;
+}
+.daypart-section .task-card-content button {
+    margin-top: auto;
+}
