@@ -31,7 +31,6 @@
     list-style: none;
     padding: 0;
     margin: 0;
-    gap: 0px;
     display: flex;
     flex-direction: column;
 }
@@ -48,7 +47,6 @@
 }
 .client-card-dayparts {
     display: flex;
-    gap: 0px;
     border-bottom: 2px solid var(--background-color);
 }
 .client-card-dayparts  div {
