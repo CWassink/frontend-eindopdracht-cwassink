@@ -6,6 +6,8 @@ import FormMessage from "../../components/formmessage/FormMessage.jsx";
 import SubtaskItem from "../../components/subtaskitem/SubtaskItem.jsx";
 import SelectField from "../../components/selectfield/SelectField.jsx";
 import TaskCard from "../../components/taskcard/TaskCard.jsx";
+import DaypartSection from "../../components/daypartsection/DaypartSection.jsx";
+
 import {DAY_PARTS} from "../../constants/dayParts.js";
 
 function HomePage() {
@@ -15,6 +17,29 @@ function HomePage() {
 
     return (
         <>
+
+            <DaypartSection title="Ochtend">
+                <TaskCard
+                    title="Tandenpoetsen"
+                    subtasks={[
+                        { id: 4, title: "Tandenborstel pakken", completed: true },
+                        { id: 5, title: "Tandpasta erop doen", completed: false }
+                    ]}
+                    handleToggleSubtask={(id) => console.log("Subtaak aangeklikt:", id)}
+                    handleFinish={() => console.log("Taak klaar!")}
+                />
+                <TaskCard
+                    title="Bed opmaken"
+                    pictogramUrl="/bed.png"
+                    subtasks={[
+                        { id: 1, title: "Kussen recht leggen", completed: true },
+                        { id: 2, title: "Dekbed verspreiden", completed: true },
+                        { id: 3, title: "Dekbed openslaan", completed: true }
+                    ]}
+                    handleToggleSubtask={(id) => console.log("Subtaak aangeklikt:", id)}
+                    handleFinish={() => console.log("Taak klaar!")}
+                />
+            </DaypartSection>
             <InputField
                 id="taak"
                 label="Taak *"
@@ -63,15 +88,7 @@ function HomePage() {
                 handleFinish={() => console.log("Taak klaar!")}
             />
 
-            <TaskCard
-                title="Tandenpoetsen"
-                subtasks={[
-                    { id: 4, title: "Tandenborstel pakken", completed: true },
-                    { id: 5, title: "Tandpasta erop doen", completed: false }
-                ]}
-                handleToggleSubtask={(id) => console.log("Subtaak aangeklikt:", id)}
-                handleFinish={() => console.log("Taak klaar!")}
-            />
+
         </>
     )
 
