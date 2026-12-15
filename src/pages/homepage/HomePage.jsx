@@ -8,6 +8,7 @@ import SelectField from "../../components/selectfield/SelectField.jsx";
 import TaskCard from "../../components/taskcard/TaskCard.jsx";
 import DaypartSection from "../../components/daypartsection/DaypartSection.jsx";
 
+import {DAY_PARTS} from "../../constants/dayParts.js";
 
 function HomePage() {
     function handleLogin() {
@@ -72,11 +73,7 @@ function HomePage() {
             <SelectField
                 id="dagdeel"
                 label="Dagdeel *"
-                options={[
-                    { value: "OCHTEND", label: "Ochtend" },
-                    { value: "MIDDAG", label: "Middag" },
-                    { value: "AVOND", label: "Avond" }
-                ]}
+                options={DAY_PARTS}
                 placeholder="Kies je dagdeel"
             />
             <TaskCard

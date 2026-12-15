@@ -13,4 +13,4 @@ function InputField({label,placeholder, type, value, onChange,required,error, id
 
     )
 }
-export default InputField;
+export default InputField
