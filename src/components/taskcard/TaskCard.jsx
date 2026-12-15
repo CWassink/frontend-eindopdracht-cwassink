@@ -32,4 +32,4 @@ function TaskCard({title, subtasks, pictogramUrl, handleToggleSubtask, handleFin
         </div>)
 }
 
-export default TaskCard;
+export default TaskCard
