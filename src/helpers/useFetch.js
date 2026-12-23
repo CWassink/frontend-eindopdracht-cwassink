@@ -7,6 +7,7 @@ function useFetch(endpoint) {
     const [data, setData] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [reloadKey, setReloadKey] = useState(0);
 
     useEffect(() => {
         const controller = new AbortController();
@@ -32,9 +33,13 @@ function useFetch(endpoint) {
         fetchData();
 
         return () => controller.abort();
-    }, [endpoint]);
+    }, [endpoint, reloadKey]);
 
-    return { data, loading, error };
+    function refetch() {
+        setReloadKey((key) => key + 1);
+    }
+
+    return { data, loading, error, refetch };
 }
 
 export default useFetch;
