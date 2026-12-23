@@ -23,7 +23,7 @@ function AuthContextProvider({ children }) {
                         isAuth: true,
                         user: {
                             username: keycloak.tokenParsed.preferred_username,
-                            roles: keycloak.tokenParsed.realm_access.roles,
+                            roles: keycloak.tokenParsed.resource_access?.['DagKompas-backend']?.roles ?? [],
                         },
                         status: 'done',
                     });

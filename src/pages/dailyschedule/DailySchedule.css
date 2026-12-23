@@ -1,0 +1,11 @@
+.daily-schedule {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    max-width: 682px;
+    margin: 0 auto;
+}
+.daily-schedule h1 {
+    text-align: center;
+    margin: 0;
+}
