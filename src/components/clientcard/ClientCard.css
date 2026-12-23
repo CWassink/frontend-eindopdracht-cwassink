@@ -1,3 +1,4 @@
+/*Kop*/
 .client-card {
     background-color: var(--card-color);
     border-radius: 6px;
@@ -20,6 +21,7 @@
     font-size: 16px;
     color: inherit;
 }
+/*Takenlijst*/
 .client-card-details {
     border-top: var(--background-color) solid 2px;
     display: flex;
@@ -27,12 +29,32 @@
     gap: 16px;
     padding-top: 30px;
 }
+.client-card-dayparts {
+    display: flex;
+    border-bottom: 2px solid var(--background-color);
+}
+.client-card-dayparts > div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+.client-card-dayparts h3 {
+    text-align: center;
+    padding: 5px;
+    margin: 0;
+    border-bottom: 2px solid var(--background-color);
+}
 .client-card-list {
     list-style: none;
     padding: 0;
     margin: 0;
     display: flex;
     flex-direction: column;
+    flex: 1;
+    border-right: 2px solid var(--background-color);
+}
+.client-card-dayparts > div:last-child .client-card-list {
+    border-right: none;
 }
 .client-card-list li {
     display: flex;
@@ -42,23 +64,13 @@
     padding: 5px;
     border-bottom: 2px solid var(--background-color);
 }
+.client-card-list li:last-child {
+    border-bottom: none;
+}
 .client-card-list span{
     flex-shrink: 0;
 }
-.client-card-dayparts {
-    display: flex;
-    border-bottom: 2px solid var(--background-color);
-}
-.client-card-dayparts  div {
-    flex: 1;
-    border-right: 2px solid var(--background-color);
-}
-.client-card-dayparts h3 {
-    text-align: center;
-    padding: 5px;
-    margin: 0;
-    border-bottom: 2px solid var(--background-color);
-}
+/*Legenda*/
 .client-card-legend {
     padding-top: 20px;
     display: flex;
@@ -70,14 +82,10 @@
     flex-direction: column;
     align-items: center;
 }
+/*Knoppen*/
 .client-card-buttons{
     display: flex;
     justify-content: space-between;
     padding: 20px;
 }
-.client-card-dayparts > div:last-child {
-    border-right: none;
-}
-.client-card-list li:last-child {
-    border-bottom: none;
-}
+
