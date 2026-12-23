@@ -25,3 +25,9 @@ body {
     font-size: 18px;
     color: var(--primary-text-color);
 }
+
+.page-container {
+    max-width: 1068px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}

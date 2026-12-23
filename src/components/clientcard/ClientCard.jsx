@@ -5,11 +5,12 @@ import { DAY_PARTS } from '../../constants/dayParts.js';
 import { useState } from 'react';
 
 
-function ClientCard({name, tasks}) {
+function ClientCard({name, tasks, handleAddTask, handleDownload}) {
 
     const [isOpen, setIsOpen] = useState(false);
     const doneCount= tasks.filter(task => task.status === "done").length;
     const totalCount = tasks.length;
+
 
     return (
         <section className="client-card">
@@ -61,9 +62,8 @@ function ClientCard({name, tasks}) {
             </div>
 
             <div className={"client-card-buttons"}>
-            <Button label="Taak toevoegen" variant="secondary" />
-            <Button label="Pictogram uploaden" variant="secondary" />
-            <Button label="Schema downloaden" variant="secondary" /></div>
+            <Button label="Taak toevoegen" variant="secondary" handleClick={handleAddTask} />
+            <Button label="Schema downloaden" variant="secondary" handleClick={handleDownload}/></div>
 
             </div>
             )}

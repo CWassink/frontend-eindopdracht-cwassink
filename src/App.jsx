@@ -17,6 +17,7 @@ function App() {
   return (
     <>
         <Navbar/>
+        <main className="page-container">
         <Routes>
             <Route path="/" element={<HomePage/>} />
             <Route path="/login" element={<LoginPage/>} />
@@ -28,7 +29,7 @@ function App() {
             <Route path="/dagschema" element={<DailySchedule/>} />
             <Route path="*" element={<NotFound/>} />
         </Routes>
-
+        </main>
     </>
   )
 }
