@@ -1,0 +1,22 @@
+.home-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+}
+.home-intro p {
+    max-width: 500px;
+}
+
+.home-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+}
+.home-info {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin-top: 100px;
+}

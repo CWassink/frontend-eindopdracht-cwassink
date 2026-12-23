@@ -1,0 +1,15 @@
+.info-block {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.info-block-reverse {
+    flex-direction: row-reverse;
+}
+.info-block img {
+    width: 45%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.info-block-text {
+    flex: 1;
+}

@@ -13,7 +13,14 @@
 
 body {
     margin: 0;
-    background-color: #EFE7DD;
+    background: linear-gradient(
+            to bottom,
+            var(--background-color) 0%,
+            var(--navbar-color) 50%,
+            var(--background-color) 100%
+    );
+    background-attachment: fixed;
+    min-height: 100vh;
     font-family: 'Atkinson Hyperlegible', sans-serif;
     font-size: 18px;
     color: var(--primary-text-color);
