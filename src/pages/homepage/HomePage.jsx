@@ -1,103 +1,51 @@
 import './HomePage.css'
 import Button from '../../components/button/Button'
-import InputField from "../../components/inputfield/InputField.jsx";
-import StatusBadge from "../../components/statusbadge/StatusBadge.jsx";
-import FormMessage from "../../components/formmessage/FormMessage.jsx";
-import SubtaskItem from "../../components/subtaskitem/SubtaskItem.jsx";
-import SelectField from "../../components/selectfield/SelectField.jsx";
-import TaskCard from "../../components/taskcard/TaskCard.jsx";
-import DaypartSection from "../../components/daypartsection/DaypartSection.jsx";
-import ClientCard from "../../components/clientcard/ClientCard.jsx";
-import {DAY_PARTS} from "../../constants/dayParts.js";
+import {useContext} from "react";
+import {AuthContext} from "../../context/AuthContext.jsx";
+import overzicht from '../../assets/overzicht.png';
+import dagschema from '../../assets/dagschema.png';
+import taakscherm from '../../assets/taakscherm.png';
+import InfoBlock from "../../components/infoblock/InfoBlock.jsx";
 
 function HomePage() {
-    function handleLogin() {
-        console.log('clicked');
-    }
+    const { login, register } = useContext(AuthContext);
 
     return (
         <>
-            <ClientCard
-                name="Kevin"
-                tasks={[
-                    { id: 1, title: "Bed opmaken", status: "done", percentage: 100, dayPart: "OCHTEND" },
-                    { id: 2, title: "Tandenpoetsen", status: "busy", percentage: 50, dayPart: "OCHTEND" },
-                    { id: 3, title: "Zwemles", status: "open", percentage: 0, dayPart: "MIDDAG" },
-                    { id: 5, title: "kapper voor een kort koppie haar", status: "open", percentage: 0, dayPart: "MIDDAG" },
-                    { id: 4, title: "Tandenpoetsen", status: "open", percentage: 0, dayPart: "AVOND" }
-                ]}
-            />
+        <section className="home-intro">
+            <h1>Welkom bij DagKompas</h1>
+            <p>Een rustig en overzichtelijk dagschema voor kinderen die een visueel steuntje nodig hebben bij alledaagse taken.</p>
+           <div className="home-buttons">
+            <Button label="Inloggen" variant="primary" handleClick={login}/>
+            <Button label="Registreren" variant="secondary" handleClick={register}/>
+           </div>
+           </section>
 
-            <DaypartSection title="Ochtend">
-                <TaskCard
-                    title="Tandenpoetsen"
-                    subtasks={[
-                        { id: 4, title: "Tandenborstel pakken", completed: true },
-                        { id: 5, title: "Tandpasta erop doen", completed: false }
-                    ]}
-                    handleToggleSubtask={(id) => console.log("Subtaak aangeklikt:", id)}
-                    handleFinish={() => console.log("Taak klaar!")}
-                />
-                <TaskCard
-                    title="Bed opmaken"
-                    pictogramUrl="/bed.png"
-                    subtasks={[
-                        { id: 1, title: "Kussen recht leggen", completed: true },
-                        { id: 2, title: "Dekbed verspreiden", completed: true },
-                        { id: 3, title: "Dekbed openslaan", completed: true }
-                    ]}
-                    handleToggleSubtask={(id) => console.log("Subtaak aangeklikt:", id)}
-                    handleFinish={() => console.log("Taak klaar!")}
-                />
-            </DaypartSection>
-            <InputField
-                id="taak"
-                label="Taak *"
-                type="text"
-                placeholder="Bijvoorbeeld: Bed opmaken"
-            />
+            <section className="home-info">
+                    <InfoBlock
+                        image={overzicht}
+                        alt="Overzicht met de voortgang van drie kinderen, per dagdeel"
+                        title="Voor de verzorger "
+                        text="In één overzicht ziet u de voortgang van de taken van verschillende kinderen. Zo kunt u gemakkelijk inzien of het goed gaat of dat er wat hulp nodig is zonder dat u het kind onderbreekt tijdens de bezigheden."
+                    />
 
-            <InputField
-                id="gebruikersnaam"
-                label="Gebruikersnaam *"
-                type="text"
-                placeholder="Bijvoorbeeld: sem"
-                error="Dit veld is verplicht"
-            />
-            <Button label="Inloggen" variant="primary" handleClick={handleLogin}/>
-            <Button label="Registreren" variant="secondary" handleClick={handleLogin}/>
-            <Button label="Taak klaar!" variant="success" handleClick={handleLogin}/>
+                    <InfoBlock
+                        image={dagschema}
+                        alt="Een kort overzicht met taken per dagdeel"
+                        title="Voor het kind "
+                        text="Het kind ziet een duidelijk overzicht van zijn taken en subtaken. Het vinkt de subtaken één voor één af. Daarna wordt de knop 'Taak klaar!' groen."
+                        reverse={true}
+                    />
 
+                    <InfoBlock
+                        image={taakscherm}
+                        alt="Overzicht van een taak en subtaken inclusief een afbeelding"
+                        title="Taak voor taak "
+                        text="Als de taak geopend wordt, is er een handig pictogram om visueel te maken wat de taak inhoudt samen met de taak en subtaken. Zo wordt het kind niet afgeleid door een lijst met verschillende taken en
+is het makkelijker de aandacht erbij te houden."
+                    />
 
-            <StatusBadge status="open" />
-            <StatusBadge status="busy" percentage={80} />
-            <StatusBadge status="done" />
-
-            <FormMessage type="success" message="Schema opgeslagen!" />
-            <FormMessage type="error" message="Deze gebruikersnaam bestaat al." />
-            <FormMessage type="error" message="" />
-
-            <SubtaskItem id="sub1" title="Kussen recht leggen" completed={false} handleToggle={() => console.log("geklikt")} />
-            <SubtaskItem id="sub2" title="Dekbed verspreiden" completed={true} handleToggle={() => console.log("geklikt")} />
-
-            <SelectField
-                id="dagdeel"
-                label="Dagdeel *"
-                options={DAY_PARTS}
-                placeholder="Kies je dagdeel"
-            />
-            <TaskCard
-                title="Bed opmaken"
-                pictogramUrl="/bed.png"
-                subtasks={[
-                    { id: 1, title: "Kussen recht leggen", completed: true },
-                    { id: 2, title: "Dekbed verspreiden", completed: true },
-                    { id: 3, title: "Dekbed openslaan", completed: true }
-                ]}
-                handleToggleSubtask={(id) => console.log("Subtaak aangeklikt:", id)}
-                handleFinish={() => console.log("Taak klaar!")}
-            />
-
+            </section>
 
         </>
     )
