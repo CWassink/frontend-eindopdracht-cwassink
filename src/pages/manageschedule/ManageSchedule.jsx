@@ -17,7 +17,7 @@ function ManageSchedule() {
     const [clientId, setClientId] = useState('');
     const [date, setDate] = useState('');
     const [tasks, setTasks] = useState([
-        { title: '', dayPart: '', subtasks: [''] },
+        { title: '', dayPart: '', subtasks: [''], pictogram: null },
     ]);
     const [submitError, setSubmitError] = useState(null);
 
@@ -42,7 +42,7 @@ function ManageSchedule() {
     }
 
     function addTask() {
-        setTasks([...tasks, { title: '', dayPart: '', subtasks: [''] }]);
+        setTasks([...tasks, { title: '', dayPart: '', subtasks: [''], pictogram: null }]);
     }
 
     async function handleSubmit(e) {
@@ -84,6 +84,12 @@ function ManageSchedule() {
                         title: subtask,
                         taskId: newTask.id,
                     });
+                }
+
+                if (task.pictogram) {
+                    const formData = new FormData();
+                    formData.append('file', task.pictogram);
+                    await apiRequest('post', `/tasks/${newTask.id}/pictogram`, formData);
                 }
             }
 
@@ -155,6 +161,14 @@ function ManageSchedule() {
                             value={task.dayPart}
                             onChange={(e) => updateTask(index, 'dayPart', e.target.value)}
                             required={true}
+                        />
+
+                        <label htmlFor={`pictogram-${index}`}>Pictogram (PNG of JPG, max 2 MB)</label>
+                        <input
+                            id={`pictogram-${index}`}
+                            type="file"
+                            accept="image/png, image/jpeg"
+                            onChange={(e) => updateTask(index, 'pictogram', e.target.files[0])}
                         />
                     </div>
                 ))}
