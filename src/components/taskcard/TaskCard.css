@@ -35,3 +35,13 @@
 .task-card-content h3 {
     margin: 0;
 }
+@media (max-width: 768px) {
+    .task-page-nav {
+        gap: 12px;
+    }
+
+    .task-page-nav button {
+        flex: 1;
+        min-width: 0;
+    }
+}

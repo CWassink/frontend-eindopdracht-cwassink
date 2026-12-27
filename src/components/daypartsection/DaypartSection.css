@@ -24,3 +24,16 @@
 .daypart-section .task-card-content button {
     margin-top: auto;
 }
+@media (max-width: 768px) {
+    .daypart-section-tasks {
+        flex-direction: column;
+    }
+
+    .daypart-section .task-card {
+        justify-content: flex-start;
+    }
+
+    .daypart-section .task-card-content {
+        width: 100%;
+    }
+}

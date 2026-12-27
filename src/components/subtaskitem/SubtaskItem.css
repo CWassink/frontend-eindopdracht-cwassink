@@ -7,6 +7,7 @@
     appearance: none;
     width: 22px;
     height: 22px;
+    flex-shrink: 0;
     border-radius: 50%;
     border: 1.5px solid var(--primary-text-color);
     cursor: pointer;

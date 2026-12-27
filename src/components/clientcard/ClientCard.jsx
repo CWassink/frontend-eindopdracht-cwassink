@@ -17,7 +17,7 @@ function ClientCard({name, tasks, handleAddTask, handleDownload}) {
            <div className="client-card-header">
             <h2>{name}</h2>
                <span>{doneCount} van de {totalCount} taken voltooid</span>
-            <button type="button" className="pulldown" onClick={() =>setIsOpen(!isOpen)} >
+            <button type="button" className="pulldown" onClick={() =>setIsOpen(!isOpen)} aria-label={`Bekijk de taken van ${name}`} >
                 {isOpen ? "▲" : "▼"}
             </button>
            </div>
