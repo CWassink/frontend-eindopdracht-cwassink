@@ -42,7 +42,8 @@ function CaregiverDashboard() {
                 <h1>{todaySchedules.length === 1 ? 'Mijn kind' : 'Mijn kinderen'}</h1>
                 <h2>{todayText}</h2>
             </section>
-            <FormMessage message={getErrorMessage(error)} type="error" />
+            {error && <FormMessage message={getErrorMessage(error)} type="error" />}
+            <FormMessage message={downloadError} type="error" />
 
             {loading && !data && <p>Laden...</p>}
             {!error && !loading && todaySchedules.length === 0 && <p>Er zijn vandaag nog geen schema's.</p>}

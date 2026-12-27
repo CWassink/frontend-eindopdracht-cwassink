@@ -1,4 +1,4 @@
-/*Kop*/
+
 .client-card {
     background-color: var(--card-color);
     border-radius: 6px;
@@ -15,7 +15,7 @@
     margin: 0;
 }
 
-/*Takenlijst*/
+
 .client-card-details {
     border-top: var(--background-color) solid 2px;
     display: flex;
@@ -64,7 +64,7 @@
 .client-card-list span{
     flex-shrink: 0;
 }
-/*Legenda*/
+
 .client-card-legend {
     padding-top: 20px;
     display: flex;
@@ -76,9 +76,30 @@
     flex-direction: column;
     align-items: center;
 }
-/*Knoppen*/
+
 .client-card-buttons{
     display: flex;
     justify-content: space-between;
 
+}
+
+@media (max-width: 768px) {
+    .client-card-dayparts {
+        flex-direction: column;
+        border-bottom: none;
+    }
+
+    .client-card-list {
+        border-right: none;
+        border-bottom: 2px solid var(--background-color);
+    }
+
+    .client-card-legend {
+        gap: 20px;
+    }
+
+    .client-card-buttons {
+        flex-direction: column;
+        gap: 12px;
+    }
 }
