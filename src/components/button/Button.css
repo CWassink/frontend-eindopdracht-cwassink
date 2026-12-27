@@ -35,3 +35,10 @@
     opacity: 0.5;
     cursor: not-allowed;
 }
+
+.button-primary:disabled,
+.button-secondary:disabled,
+.button-success:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
