@@ -5,6 +5,7 @@ import DaypartSection from '../../components/daypartsection/DaypartSection';
 import TaskCard from '../../components/taskcard/TaskCard';
 import FormMessage from "../../components/formmessage/FormMessage.jsx";
 import useTaskActions from "../../helpers/useTaskActions.js";
+import {getErrorMessage} from "../../helpers/errorMessages.js";
 
 function DailySchedule() {
     const { data, loading, error, refetch } = useFetch('/schedules');
@@ -12,13 +13,12 @@ function DailySchedule() {
     const todaySchedule = data?.find((schedule) => schedule.date === today);
     const dayName = new Date().toLocaleDateString('nl-NL', { weekday: 'long' });
     const capitalizedDay = dayName.charAt(0).toUpperCase() + dayName.slice(1);
-    const { successMessage, handleToggleSubtask, handleFinish } = useTaskActions(refetch);
+    const { successMessage, errorMessage,handleToggleSubtask, handleFinish } = useTaskActions(refetch);
 
 
 
     if (loading && !data) return <p>Laden...</p>;
-    if (error) return <p>Er ging iets mis bij het ophalen van het schema.</p>;
-
+    if (error) return <FormMessage message={getErrorMessage(error)} type="error" />;
 
 
 
@@ -29,6 +29,7 @@ function DailySchedule() {
             <section className="daily-schedule">
                 <h1>{capitalizedDay}</h1>
                 <FormMessage message={successMessage} type="success" />
+                <FormMessage message={errorMessage} type="error" />
 
                 {todaySchedule ? (
                     DAY_PARTS.map((part) => {
