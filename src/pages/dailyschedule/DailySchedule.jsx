@@ -75,7 +75,6 @@ function DailySchedule() {
                     <p>Geen schema gevonden voor vandaag.</p>
                 )}
 
-            )
             </section>
     )
 }
