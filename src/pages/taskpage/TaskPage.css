@@ -1,0 +1,21 @@
+.task-page {
+    max-width: 682px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.task-page h1 {
+    text-align: center;
+    margin: 0;
+}
+
+.task-page .form-message-success {
+    text-align: center;
+}
+
+.task-page-nav {
+    display: flex;
+    justify-content: space-between;
+}

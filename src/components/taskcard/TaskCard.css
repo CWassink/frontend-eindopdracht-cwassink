@@ -20,6 +20,10 @@
     display: flex;
     gap: 16px;
 }
+.task-card-content h3 a {
+    color: inherit;
+    text-decoration: underline;
+}
 .task-card-list{
     list-style: none;
     padding: 0;
