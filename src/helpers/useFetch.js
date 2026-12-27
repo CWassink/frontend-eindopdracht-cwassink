@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react';
 import axios from 'axios';
 import keycloak from './keycloak-js.js';
 import { BASE_URL } from '../constants/config.js';
+import { useState, useEffect, useCallback } from 'react';
 
 function useFetch(endpoint) {
     const [data, setData] = useState(null);
@@ -35,9 +35,9 @@ function useFetch(endpoint) {
         return () => controller.abort();
     }, [endpoint, reloadKey]);
 
-    function refetch() {
+    const refetch = useCallback(() => {
         setReloadKey((key) => key + 1);
-    }
+    }, []);
 
     return { data, loading, error, refetch };
 }
