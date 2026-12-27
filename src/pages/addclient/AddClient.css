@@ -1,0 +1,16 @@
+.add-client {
+    max-width: 682px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.add-client h1 {
+    text-align: center;
+    margin: 0;
+}
+
+.add-client form button {
+    align-self: center;
+}

@@ -3,6 +3,13 @@ import keycloak from '../helpers/keycloak-js.js';
 
 export const AuthContext = createContext({});
 
+function getRole(token) {
+    const roles = token.resource_access?.['DagKompas-backend']?.roles ?? [];
+    if (roles.includes('CLIENT')) return 'CLIENT';
+    if (roles.includes('CAREGIVER')) return 'CAREGIVER';
+    return null;
+}
+
 function AuthContextProvider({ children }) {
     const [auth, setAuth] = useState({
         isAuth: false,
@@ -23,7 +30,7 @@ function AuthContextProvider({ children }) {
                         isAuth: true,
                         user: {
                             username: keycloak.tokenParsed.preferred_username,
-                            roles: keycloak.tokenParsed.resource_access?.['DagKompas-backend']?.roles ?? [],
+                            role: getRole(keycloak.tokenParsed),
                         },
                         status: 'done',
                     });

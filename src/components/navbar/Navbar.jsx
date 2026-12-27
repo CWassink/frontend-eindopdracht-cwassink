@@ -5,7 +5,7 @@ import { AuthContext } from '../../context/AuthContext';
 
 function Navbar() {
     const { isAuth, user, login, register, logout } = useContext(AuthContext);
-    const isCaregiver = user?.roles.includes('CAREGIVER');
+    const isCaregiver = user?.role === 'CAREGIVER';
 
     return (
         <nav className="navbar">

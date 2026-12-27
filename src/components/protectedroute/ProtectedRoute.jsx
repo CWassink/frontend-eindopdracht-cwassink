@@ -9,7 +9,7 @@ function ProtectedRoute({ children, role }) {
         return <Navigate to="/" />;
     }
 
-    if (role && !user.roles.includes(role)) {
+    if (role && user.role !== role) {
         return <Navigate to="/" />;
     }
 
