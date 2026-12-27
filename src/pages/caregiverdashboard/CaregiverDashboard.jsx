@@ -6,6 +6,7 @@ import { downloadSchedulePdf } from '../../helpers/downloadPdf.js';
 import { STATUS_MAP } from '../../constants/taskStatus.js';
 import ClientCard from '../../components/clientcard/ClientCard.jsx';
 import FormMessage from '../../components/formmessage/FormMessage.jsx';
+import {getErrorMessage} from "../../helpers/errorMessages.js";
 
 function CaregiverDashboard() {
     const { data, loading, error, refetch } = useFetch('/schedules');
@@ -41,11 +42,10 @@ function CaregiverDashboard() {
                 <h1>{todaySchedules.length === 1 ? 'Mijn kind' : 'Mijn kinderen'}</h1>
                 <h2>{todayText}</h2>
             </section>
-            <FormMessage message={downloadError} type="error" />
+            <FormMessage message={getErrorMessage(error)} type="error" />
 
             {loading && !data && <p>Laden...</p>}
-            {error && <p>Er ging iets mis.</p>}
-            {!loading && todaySchedules.length === 0 && <p>Er zijn vandaag nog geen schema's.</p>}
+            {!error && !loading && todaySchedules.length === 0 && <p>Er zijn vandaag nog geen schema's.</p>}
 
             <div className="dashboard-cards">
                 {todaySchedules.map((schedule) => (

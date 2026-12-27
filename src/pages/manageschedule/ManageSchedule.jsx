@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import useFetch from '../../helpers/useFetch';
 import { apiRequest } from '../../helpers/api.js';
+import { getErrorMessage } from '../../helpers/errorMessages.js';
 import { DAY_PARTS } from '../../constants/dayParts.js';
 import SelectField from '../../components/selectfield/SelectField';
 import InputField from '../../components/inputfield/InputField';
@@ -21,6 +22,7 @@ function ManageSchedule() {
         { title: '', dayPart: '', subtasks: [''], pictogram: null, isOpen: true },
     ]);
     const [submitError, setSubmitError] = useState(null);
+    const [submitting, setSubmitting] = useState(false);
 
     const clientOptions = clients
         ? clients.map((client) => ({ value: client.id, label: client.name }))
@@ -49,6 +51,7 @@ function ManageSchedule() {
     async function handleSubmit(e) {
         e.preventDefault();
         setSubmitError(null);
+        setSubmitting(true);
 
         try {
             let scheduleId = id ? Number(id) : null;
@@ -95,13 +98,14 @@ function ManageSchedule() {
             }
 
             navigate('/overzicht');
-        } catch {
-            setSubmitError('Het schema kon niet worden opgeslagen. Controleer de velden en probeer het opnieuw.');
+        } catch (error) {
+            setSubmitError(getErrorMessage(error));
+            setSubmitting(false);
         }
     }
 
     if (loading) return <p>Kinderen laden...</p>;
-    if (error) return <p>Er ging iets mis bij het ophalen van de kinderen.</p>;
+    if (error) return <FormMessage message={getErrorMessage(error)} type="error" />;
 
     return (
         <section className="manage-schedule">
@@ -214,7 +218,12 @@ function ManageSchedule() {
                 <div className="form-footer">
                     <p className="required-note">Velden met * zijn verplicht.</p>
                     <FormMessage message={submitError} type="error" />
-                    <Button label={id ? 'Taken opslaan' : 'Schema maken'} variant="primary" type="submit" />
+                    <Button
+                        label={submitting ? 'Bezig...' : id ? 'Taken opslaan' : 'Schema maken'}
+                        variant="primary"
+                        type="submit"
+                        disabled={submitting}
+                    />
                 </div>
             </form>
         </section>

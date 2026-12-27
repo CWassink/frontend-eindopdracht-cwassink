@@ -8,13 +8,14 @@ import TaskCard from '../../components/taskcard/TaskCard.jsx';
 import Button from '../../components/button/Button.jsx';
 import FormMessage from '../../components/formmessage/FormMessage.jsx';
 import useTaskActions from "../../helpers/useTaskActions.js";
+import {getErrorMessage} from "../../helpers/errorMessages.js";
 
 function TaskPage() {
     const { id } = useParams();
     const navigate = useNavigate();
     const { data, loading, error, refetch } = useFetch('/schedules');
     const [pictogramUrl, setPictogramUrl] = useState(null);
-    const { successMessage, handleToggleSubtask, handleFinish } = useTaskActions(refetch);
+    const { successMessage, errorMessage, handleToggleSubtask, handleFinish } = useTaskActions(refetch);
 
 
     useEffect(() => {
@@ -54,13 +55,14 @@ function TaskPage() {
     const capitalizedDay = dayName.charAt(0).toUpperCase() + dayName.slice(1);
 
     if (loading && !data) return <p>Laden...</p>;
-    if (error) return <p>Er ging iets mis bij het ophalen van je taak.</p>;
+    if (error) return <FormMessage message={getErrorMessage(error)} type="error" />;
     if (!task) return <p>Deze taak hoort niet bij je schema van vandaag.</p>;
 
     return (
         <section className="task-page">
             <h1>{capitalizedDay}</h1>
             <FormMessage message={successMessage} type="success" />
+            <FormMessage message={errorMessage} type="error" />
 
             <TaskCard
                 title={task.title}
