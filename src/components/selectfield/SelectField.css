@@ -4,14 +4,19 @@
     gap: 7px;
 }
 
-.select-field select{
+.select-field select {
     font-family: inherit;
     color: var(--primary-text-color);
     font-size: 18px;
     background-color: transparent;
     border-radius: 6px;
     padding: 10px;
+    padding-right: 40px;
     border: 1.5px solid var(--primary-button-color);
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='10'><polygon points='0,0 14,0 7,10' fill='%239B8C82'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
 }
 
 .select-field select:focus{
@@ -20,4 +25,8 @@
 .select-field option {
     background-color: var(--background-color);
     color: var(--primary-text-color);
+}
+
+.select-field label {
+    font-weight: bold;
 }

@@ -1,3 +1,4 @@
+import './ManageSchedule.css';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import useFetch from '../../helpers/useFetch';
@@ -17,7 +18,7 @@ function ManageSchedule() {
     const [clientId, setClientId] = useState('');
     const [date, setDate] = useState('');
     const [tasks, setTasks] = useState([
-        { title: '', dayPart: '', subtasks: [''], pictogram: null },
+        { title: '', dayPart: '', subtasks: [''], pictogram: null, isOpen: true },
     ]);
     const [submitError, setSubmitError] = useState(null);
 
@@ -42,7 +43,7 @@ function ManageSchedule() {
     }
 
     function addTask() {
-        setTasks([...tasks, { title: '', dayPart: '', subtasks: [''], pictogram: null }]);
+        setTasks([...tasks, { title: '', dayPart: '', subtasks: [''], pictogram: null, isOpen: true }]);
     }
 
     async function handleSubmit(e) {
@@ -109,73 +110,112 @@ function ManageSchedule() {
             <form onSubmit={handleSubmit}>
                 {!id && (
                     <>
-                        <SelectField
-                            id="client-select"
-                            label="Kind kiezen *"
-                            placeholder="Kies een kind"
-                            options={clientOptions}
-                            value={clientId}
-                            onChange={(e) => setClientId(e.target.value)}
-                            required={true}
-                        />
+                        <div className="form-card">
+                            <SelectField
+                                id="client-select"
+                                label="Kind kiezen *"
+                                placeholder="Kies een kind"
+                                options={clientOptions}
+                                value={clientId}
+                                onChange={(e) => setClientId(e.target.value)}
+                                required={true}
+                            />
+                        </div>
 
-                        <InputField
-                            id="schedule-date"
-                            label="Datum *"
-                            type="date"
-                            value={date}
-                            onChange={(e) => setDate(e.target.value)}
-                            required={true}
-                        />
+                        <div className="form-card">
+                            <InputField
+                                id="schedule-date"
+                                label="Datum *"
+                                type="date"
+                                value={date}
+                                onChange={(e) => setDate(e.target.value)}
+                                required={true}
+                            />
+                        </div>
                     </>
                 )}
 
                 {tasks.map((task, index) => (
-                    <div className="task-block" key={index}>
-                        <InputField
-                            id={`task-title-${index}`}
-                            label="Taak *"
-                            placeholder="Bijvoorbeeld: Bed opmaken"
-                            value={task.title}
-                            onChange={(e) => updateTask(index, 'title', e.target.value)}
-                            required={true}
-                        />
+                    <div className="form-card" key={index}>
+                        <div className="task-card-header">
+                            <h2>{task.title || `Taak ${index + 1}`}</h2>
+                            <button
+                                type="button"
+                                className="pulldown"
+                                aria-label={task.isOpen ? 'Taak inklappen' : 'Taak uitklappen'}
+                                onClick={() => updateTask(index, 'isOpen', !task.isOpen)}
+                            >
+                                {task.isOpen ? '▲' : '▼'}
+                            </button>
+                        </div>
 
-                        {task.subtasks.map((subtask, subIndex) => (
-                            <InputField
-                                key={subIndex}
-                                id={`subtask-${index}-${subIndex}`}
-                                label={`Subtaak ${subIndex + 1}`}
-                                placeholder="Bijvoorbeeld: Kussen recht leggen"
-                                value={subtask}
-                                onChange={(e) => updateSubtask(index, subIndex, e.target.value)}
-                            />
-                        ))}
-                        <Button label="+ Subtaak" variant="secondary" handleClick={() => addSubtask(index)} />
+                        {task.isOpen && (
+                            <>
+                                <InputField
+                                    id={`task-title-${index}`}
+                                    label="Taak *"
+                                    placeholder="Bijvoorbeeld: Bed opmaken"
+                                    value={task.title}
+                                    onChange={(e) => updateTask(index, 'title', e.target.value)}
+                                    required={true}
+                                />
 
-                        <SelectField
-                            id={`daypart-${index}`}
-                            label="Dagdeel *"
-                            placeholder="Kies je dagdeel"
-                            options={DAY_PARTS}
-                            value={task.dayPart}
-                            onChange={(e) => updateTask(index, 'dayPart', e.target.value)}
-                            required={true}
-                        />
+                                {task.subtasks.map((subtask, subIndex) => (
+                                    <InputField
+                                        key={subIndex}
+                                        id={`subtask-${index}-${subIndex}`}
+                                        label={`Subtaak ${subIndex + 1}`}
+                                        placeholder="Bijvoorbeeld: Kussen recht leggen"
+                                        value={subtask}
+                                        onChange={(e) => updateSubtask(index, subIndex, e.target.value)}
+                                    />
+                                ))}
 
-                        <label htmlFor={`pictogram-${index}`}>Pictogram (PNG of JPG, max 2 MB)</label>
-                        <input
-                            id={`pictogram-${index}`}
-                            type="file"
-                            accept="image/png, image/jpeg"
-                            onChange={(e) => updateTask(index, 'pictogram', e.target.files[0])}
-                        />
+                                <div className="subtask-add">
+                                    <Button label="+ Subtaak" variant="secondary" handleClick={() => addSubtask(index)} />
+                                </div>
+
+                                <SelectField
+                                    id={`daypart-${index}`}
+                                    label="Dagdeel *"
+                                    placeholder="Kies je dagdeel"
+                                    options={DAY_PARTS}
+                                    value={task.dayPart}
+                                    onChange={(e) => updateTask(index, 'dayPart', e.target.value)}
+                                    required={true}
+                                />
+
+                                <div className="task-actions">
+                                    <div className="pictogram-upload">
+                                        <input
+                                            className="pictogram-input"
+                                            id={`pictogram-${index}`}
+                                            type="file"
+                                            accept="image/png, image/jpeg"
+                                            onChange={(e) => updateTask(index, 'pictogram', e.target.files[0])}
+                                        />
+                                        <label className="pictogram-label" htmlFor={`pictogram-${index}`}>
+                                            Pictogram uploaden
+                                        </label>
+                                        <span className="pictogram-name">
+                                            {task.pictogram ? task.pictogram.name : 'PNG of JPG, max 2 MB'}
+                                        </span>
+                                    </div>
+
+                                    {index === tasks.length - 1 && (
+                                        <Button label="Nieuwe taak" variant="secondary" handleClick={addTask} />
+                                    )}
+                                </div>
+                            </>
+                        )}
                     </div>
                 ))}
 
-                <Button label="Nieuwe taak" variant="secondary" handleClick={addTask} />
-                <FormMessage message={submitError} type="error" />
-                <Button label={id ? 'Taken opslaan' : 'Schema maken'} variant="primary" type="submit" />
+                <div className="form-footer">
+                    <p className="required-note">Velden met * zijn verplicht.</p>
+                    <FormMessage message={submitError} type="error" />
+                    <Button label={id ? 'Taken opslaan' : 'Schema maken'} variant="primary" type="submit" />
+                </div>
             </form>
         </section>
     );
