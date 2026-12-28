@@ -1,4 +1,3 @@
-import './App.css';
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/navbar/Navbar.jsx';
 import HomePage from './pages/homepage/HomePage.jsx';
