@@ -98,7 +98,7 @@ frontend-eindopdracht-cwassink/
    ```bash
    cd frontend-eindopdracht-cwassink
    ```
-
+   > **Tip:** heb je het project als zip gedownload, dan heet de map `frontend-eindopdracht-cwassink-main` (soms staat die map na het uitpakken dubbel genest). Je kunt ook in de Verkenner de map openen, `cmd` in de adresbalk typen en op Enter drukken.
 3. **Pakketten installeren**
    Installeer alle benodigde dependencies met het volgende commando:
    ```bash
